@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 120" width="800" height="120">
+  <defs>
+    <style>
+      .typing-text {
+        font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+        font-weight: 700;
+        font-size: 30px;
+        fill: #36BCF5;
+        text-anchor: middle;
+        dominant-baseline: middle;
+      }
+
+      /* Yazıyı soldan sağa açan ve Örümcek Adam geçerken sağdan sola silen maske */
+      #clip-rect {
+        animation: wipeMask 5s linear infinite;
+      }
+
+      @keyframes wipeMask {
+        0%   { transform: translateX(-800px); }
+        34%  { transform: translateX(0px); }     /* Yazı tamamen yazıldı */
+        65%  { transform: translateX(0px); }     /* Bekleme süresi */
+        92%  { transform: translateX(-800px); }  /* Örümcek Adam geçerken siliniyor */
+        100% { transform: translateX(-800px); }
+      }
+
+      /* 3 satırın sırayla görünmesi (Her biri 5sn, toplam 15sn döngü) */
+      .line1 { animation: showLine1 15s steps(1) infinite; }
+      .line2 { animation: showLine2 15s steps(1) infinite; }
+      .line3 { animation: showLine3 15s steps(1) infinite; }
+
+      @keyframes showLine1 {
+        0%, 33.32% { opacity: 1; }
+        33.33%, 100% { opacity: 0; }
+      }
+      @keyframes showLine2 {
+        0%, 33.32% { opacity: 0; }
+        33.33%, 66.65% { opacity: 1; }
+        66.66%, 100% { opacity: 0; }
+      }
+      @keyframes showLine3 {
+        0%, 66.65% { opacity: 0; }
+        66.66%, 100% { opacity: 1; }
+      }
+
+      /* Örümcek Adam'ın sağdan sola sallanarak geçişi (maske silinmesiyle senkron) */
+      #spidey-group {
+        animation: spideySwing 5s linear infinite;
+      }
+
+      @keyframes spideySwing {
+        0%, 63% {
+          transform: translate(860px, 50px) rotate(20deg);
+          opacity: 0;
+        }
+        65% {
+          transform: translate(800px, 52px) rotate(18deg);
+          opacity: 1;
+        }
+        78% {
+          transform: translate(400px, 72px) rotate(0deg);
+          opacity: 1;
+        }
+        92% {
+          transform: translate(-30px, 50px) rotate(-18deg);
+          opacity: 1;
+        }
+        95%, 100% {
+          transform: translate(-100px, 40px) rotate(-22deg);
+          opacity: 0;
+        }
+      }
+    </style>
+
+    <clipPath id="typing-clip">
+      <rect id="clip-rect" x="0" y="0" width="800" height="120" />
+    </clipPath>
+  </defs>
+
+  
+  <g clip-path="url(#typing-clip)">
+    <text x="400" y="65" class="typing-text line1">Hi, I'm Muhammed Yildirim</text>
+    <text x="400" y="65" class="typing-text line2">Computer Engineering Student at ESOGU</text>
+    <text x="400" y="65" class="typing-text line3">Aspiring Data Engineer</text>
+  </g>
+
+  
+  <g id="spidey-group">
+    
+    <line x1="0" y1="-220" x2="0" y2="-16" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 2" />
+    
+    
+    <path d="M -8 6 C -14 18, -10 28, -2 26 L 6 24 C 14 22, 14 12, 8 6 Z" fill="#1D4ED8" stroke="#111" stroke-width="1.5" />
+    <path d="M -6 6 L 6 6 L 4 18 L -4 18 Z" fill="#DC2626" />
+    
+    
+    <path d="M 2 6 Q 6 -6, 0 -16" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round" />
+    
+    <path d="M -6 10 Q -18 14, -22 6" fill="none" stroke="#DC2626" stroke-width="4.5" stroke-linecap="round" />
+
+    
+    <circle cx="0" cy="-2" r="13" fill="#DC2626" stroke="#111" stroke-width="1.5" />
+    
+    <path d="M 0 -15 L 0 11 M -13 -2 L 13 -2 M -9 -11 L 9 7 M 9 -11 L -9 7" stroke="#111" stroke-width="0.6" opacity="0.5" />
+    
+    
+    <path d="M -9 -5 Q -4 -9, -1 -2 Q -5 2, -9 -5 Z" fill="#FFFFFF" stroke="#111" stroke-width="1.6" />
+    <path d="M 9 -5 Q 4 -9, 1 -2 Q 5 2, 9 -5 Z" fill="#FFFFFF" stroke="#111" stroke-width="1.6" />
+  </g>
+</svg>
